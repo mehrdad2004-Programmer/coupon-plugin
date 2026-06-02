@@ -8,10 +8,19 @@
  */
 
 
+//import component files
+require_once __DIR__ . "/pages/main.php";
+
+
+//import styles (css files)
+require_once __DIR__ . "/styles.php";
+
 // preventing direct access
 if(!defined("ABSPATH")){
     exit;
 }
+
+
 
 //add plugin to menu
 function show_in_sidebar(){
@@ -20,9 +29,15 @@ function show_in_sidebar(){
         "Coupon",
         "manage_options",
         "coupon",
-        "coupon",
+        "coupon_page", //main function to be executed to show information
         "dashicons-tickets",
         25
     );
 }
 add_action("admin_menu", "show_in_sidebar");
+
+
+function coupon_page(){
+    // all the components will be implemented here
+    main();
+}
