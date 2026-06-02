@@ -15,6 +15,9 @@ require_once __DIR__ . "/pages/main.php";
 //import styles (css files)
 require_once __DIR__ . "/styles.php";
 
+//import scripts (js files)
+require_once __DIR__ . "/scripts.php";
+
 // preventing direct access
 if(!defined("ABSPATH")){
     exit;
