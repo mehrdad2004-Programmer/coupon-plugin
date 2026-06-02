@@ -123,6 +123,7 @@ function displayGroups(groups) {
                 <td>${group.length || '-'}<\/td>
                 <td>
                     <button class="edit-group" data-id="${group.ID}">ویرایش</button>
+                    <button class="report-group" data-id="${group.ID}">گزارش</button>
                     <button class="delete-group" data-id="${group.ID}">حذف</button>
                 <\/td>
             <\/tr>
@@ -131,17 +132,71 @@ function displayGroups(groups) {
     
     tbody.innerHTML = html;
     
-    // Add click event to all copy buttons
+    // Copy button click event
     document.querySelectorAll('.copy-key-btn').forEach(btn => {
         btn.addEventListener('click', function() {
             const apiKey = this.getAttribute('data-key');
             copyToClipboard(apiKey);
         });
     });
+    
+    // Edit button click event - redirect to edit page
+    document.querySelectorAll('.edit-group').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const groupId = this.getAttribute('data-id');
+            window.location.href = '?page=coupon&action=edit&id=' + groupId;
+        });
+    });
+    
+    // Report button click event - redirect to report page
+    document.querySelectorAll('.report-group').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const groupId = this.getAttribute('data-id');
+            window.location.href = '?page=coupon&action=report&id=' + groupId;
+        });
+    });
+    
+    // Delete button click event
+    document.querySelectorAll('.delete-group').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const groupId = this.getAttribute('data-id');
+            const row = this.closest('tr');
+            const groupName = row.querySelector('td:nth-child(2)')?.textContent || '';
+            
+            if(confirm(`آیا از حذف گروه "${groupName}" اطمینان دارید؟\nهمه کدهای تخفیف مرتبط نیز حذف خواهند شد.`)) {
+                deleteGroup(groupId);
+            }
+        });
+    });
+}
+
+function deleteGroup(groupId) {
+    fetch(`${BASEURL}v1/delete_group`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${bearerToken}`
+        },
+        body: JSON.stringify({
+            group_id: parseInt(groupId)
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if(data.statuscode === 200) {
+            alert('گروه با موفقیت حذف شد');
+            fetchGroups();
+        } else {
+            alert('خطا: ' + data.msg);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('خطا در ارتباط با سرور');
+    });
 }
 
 function copyToClipboard(text) {
-    // Method 1: Using navigator.clipboard
     if(navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => {
             alert('API KEY با موفقیت کپی شد!');

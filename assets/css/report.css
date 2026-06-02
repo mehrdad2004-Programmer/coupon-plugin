@@ -1,0 +1,148 @@
+/* assets/css/report.css */
+
+/* General RTL */
+.report-section {
+    direction: rtl;
+    text-align: right;
+}
+
+/* Header */
+.report-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    direction: rtl;
+}
+
+.report-header h3 {
+    margin: 0;
+}
+
+/* Filters section */
+.report-filters {
+    margin-bottom: 20px;
+    direction: rtl;
+}
+
+.report-filters h4 {
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+.filter-group {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-start;
+    direction: rtl;
+}
+
+.filter-group input,
+.filter-group select {
+    text-align: right;
+    direction: rtl;
+    padding: 5px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+.filter-group .button {
+    margin: 0;
+}
+
+/* Report table */
+.report-table {
+    direction: rtl;
+    text-align: right;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.report-table th,
+.report-table td {
+    text-align: center;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.report-table th {
+    background-color: #f1f1f1;
+    font-weight: bold;
+}
+
+/* Right align product name column */
+.report-table td:nth-child(4) {
+    text-align: right;
+}
+
+/* Status colors */
+.status-active {
+    color: green;
+    font-weight: bold;
+}
+
+.status-used {
+    color: red;
+    font-weight: bold;
+}
+
+.status-expired {
+    color: orange;
+    font-weight: bold;
+}
+
+/* Summary section */
+.summary-section {
+    margin-top: 30px;
+    direction: rtl;
+    text-align: right;
+}
+
+.summary-section h4 {
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+.summary-table {
+    direction: rtl;
+    text-align: right;
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.summary-table th,
+.summary-table td {
+    text-align: center;
+    padding: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.summary-table th {
+    background-color: #f1f1f1;
+    font-weight: bold;
+}
+
+/* Right align product name in summary */
+.summary-table td:nth-child(3) {
+    text-align: right;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .filter-group {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .filter-group input,
+    .filter-group select,
+    .filter-group .button {
+        width: 100%;
+    }
+    
+    .report-table,
+    .summary-table {
+        overflow-x: auto;
+        display: block;
+    }
+}
